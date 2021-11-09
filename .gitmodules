@@ -1,3 +1,3 @@
-[submodule "exp"]
+[submodule "experiments"]
 	path = experiments
-	url = git@gitlab.inria.fr:WIDE/gps-exp.git
+	url = git@gitlab.inria.fr:WIDE/gps/experiments.git
