@@ -9,7 +9,10 @@ import sys
 ##### Global vars
 #####
 
-FIG_DIR = "."
+DIR_FIG = "figures"
+DIR_DATA_ANALYSIS = "data_analysis"
+DIR_DATA_ROUNDS = "experiments/results/016_reruns_new_stats"
+DIR_DATA_BLOCKCHAIN = "experiments/results/017_blockchain_frequencies"
 
 FORMAT_LEGEND = dict(framealpha=1, handletextpad=0.5, edgecolor="black")
 
@@ -79,11 +82,11 @@ def autolabel(rects):
 
 def saveFig(filename):
     ### Create fig dir if needed
-    if not os.path.exists(FIG_DIR):
-        os.makedirs(FIG_DIR)
-        print("Created " + FIG_DIR)
+    if not os.path.exists(DIR_FIG):
+        os.makedirs(DIR_FIG)
+        print("Created " + DIR_FIG)
 
-    filepath = "{}/{}".format(FIG_DIR, filename)
+    filepath = "{}/{}".format(DIR_FIG, filename)
     plt.savefig(filepath, format="pdf", bbox_inches='tight', pad_inches=0.01)
     plt.close()
     print("Created " + filepath)

@@ -40,7 +40,7 @@ format_dict = {
 #####
 
 def data_from_file(file_name):
-    with open(file_name) as data_file:
+    with open(utils.DIR_DATA_ANALYSIS + "/" + file_name) as data_file:
         return json.load(data_file)
 
 
@@ -260,6 +260,6 @@ if __name__ == "__main__":
     utils.saveFig("std_dev_latency_vs_latency_P_and_S.pdf")
 
     plot_theo_data = data_from_file ("inconsistency_vs_round_10minus1.json")
-    plot_expe_data = pandas.read_csv("./data_eval/dup_0.1d.consistencies.csv")
+    plot_expe_data = pandas.read_csv(utils.DIR_DATA_ROUNDS +  "/dup_0.1d.consistencies.csv")
     plot_inconsistency_vs_round(plot_theo_data,plot_expe_data)
     utils.saveFig("inconsistency_vs_round_10minus1.pdf")

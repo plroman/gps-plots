@@ -111,7 +111,7 @@ def plotOneConsistency(ax, subset):
                 ("dup_0.01d", subset, "UPS d=0.01", "0.01"),
                 ("dup_0.1d", subset, "UPS d=0.1", "0.1"),
                 ]:
-        csv = pd.read_csv("data_eval/" + key[0] + ".consistencies.csv", index_col=0)
+        csv = pd.read_csv(utils.DIR_DATA_ROUNDS + "/" + key[0] + ".consistencies.csv", index_col=0)
         x = csv.index.values
         y = csv[key[1]+" mean"]
         # y = csv[key[1]+" 50th"]
@@ -173,7 +173,7 @@ def plotOneLatency(ax, subset):
                 ("dup_0.01d", subset, "UPS d=0.01", "0.01"),
                 ("dup_0.1d", subset, "UPS d=0.1", "0.1"),
                 ]:
-        csv = pd.read_csv("data_eval/" + key[0] + ".dissemination.csv", index_col=0)
+        csv = pd.read_csv(utils.DIR_DATA_ROUNDS + "/" + key[0] + ".dissemination.csv", index_col=0)
         x = csv.index.values
         # y = csv[key[1]+" 50th"]
         # yerrmin = y - csv[key[1]+" 05th"]
@@ -226,13 +226,13 @@ def plotJitter():
     }
 
     for d in ["0.001", "0.01", "0.1"]:
-        csv = pd.read_csv("data_eval/dup_" + d + "d.latencies.csv", index_col=0)
+        csv = pd.read_csv(utils.DIR_DATA_ROUNDS + "/dup_" + d + "d.latencies.csv", index_col=0)
         data["UPS d="+d]["Primary"] = csv["std"]["P"]
         data["UPS d="+d]["Secondary"] = csv["std"]["S"]
 
     ax = barplot(data, ax)
 
-    csv = pd.read_csv("data_eval/uniform.latencies.csv", index_col=0)
+    csv = pd.read_csv(utils.DIR_DATA_ROUNDS + "/uniform.latencies.csv", index_col=0)
     ax.axhline(y=csv["std"]["Uniform"], label='Uniform', color='black', linestyle="--", zorder=-1)
 
     ax.set_xlabel("Node class")
@@ -297,7 +297,7 @@ def plotBlockchainOneAxis(ax, fileSuffix, delayFactor, xlim, markPeriod=25):
                 ("1_gps_real-topo", "P", "GPS: P", "0.1"),
                 ("1_gps_real-topo", "S", "GPS: S", "0.01"),
                 ]:
-        csv = pd.read_csv("data_eval_blockchain/" + delayFactor + "/" + key[0] + fileSuffix, index_col=0)
+        csv = pd.read_csv(utils.DIR_DATA_BLOCKCHAIN + "/" + delayFactor + "/" + key[0] + fileSuffix, index_col=0)
         x = csv.index.values
         y = csv[key[1]+" mean"]
         yerr = (1 + CI_LEVEL) * csv[key[1]+" cistd"]
