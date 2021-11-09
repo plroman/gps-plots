@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+
+import matplotlib.pyplot as plt
+import os
+import sys
+
+
+#####
+##### Global vars
+#####
+
+FIG_DIR = "."
+
+FORMAT_LEGEND = dict(framealpha=1, handletextpad=0.5, edgecolor="black")
+
+FIG_SIZE           = dict(figsize=(1.9,2))
+FIG_SIZE_NO_YLABEL = dict(figsize=(2.0,2))
+FIG_SIZE_DOUBLE    = dict(figsize=(4.8,2))
+
+FONT_SIZE_S = 9
+FONT_SIZE_M = 10
+FONT_SIZE_L = 11
+
+
+#####
+##### Utils
+#####
+
+def init():
+    ### Change default font sizes
+    ### https://stackoverflow.com/questions/3899980/how-to-change-the-font-size-on-a-matplotlib-plot/39566040#39566040
+    plt.rc('font',        size=FONT_SIZE_S) # default text
+    plt.rc('axes',   titlesize=FONT_SIZE_L) # figure title
+    plt.rc('axes',   labelsize=FONT_SIZE_M) # x and y labels
+    plt.rc('xtick',  labelsize=FONT_SIZE_S) # xticks
+    plt.rc('ytick',  labelsize=FONT_SIZE_S) # yticks
+    plt.rc('legend',  fontsize=FONT_SIZE_M) # legend
+    plt.rc('figure', titlesize=FONT_SIZE_L) # overarching figure title
+
+
+def commonFigFormat(ax):
+    ### Grid behind the lines/bars
+    ax.grid(which='both', axis='both', linestyle='--')
+    ax.set_axisbelow(True)
+
+    ### Remove borders
+    ax.spines['top'].set_visible(False)
+    # ax.spines['bottom'].set_visible(False)
+    # ax.spines['left'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+
+
+def addBreakClips(ax1, ax2):
+    """
+    Code to add diagonal slashes to truncated y-axes.
+    Source: http://matplotlib.org/examples/pylab_examples/broken_axis.html
+    """
+    d = 0.015 # how big to make the diagonal lines in axes coordinates
+    # arguments to pass plot, just so we don't keep repeating them
+    kwargs = dict(transform=ax1.transAxes, color='black', clip_on=False)
+    ax1.plot((-d,+d),(-d,+d), **kwargs)      # top-left diagonal
+    ax1.plot((1-d,1+d),(-d,+d), **kwargs)    # top-right diagonal
+
+    kwargs.update(transform=ax2.transAxes)  # switch to the bottom axes
+    ax2.plot((-d,+d),(1-d,1+d), **kwargs)   # bottom-left diagonal
+    ax2.plot((1-d,1+d),(1-d,1+d), **kwargs) # bottom-right diagonal
+
+
+def autolabel(rects):
+    """Attach a text label above each bar in *rects*, displaying its height."""
+    for rect in rects:
+        height = rect.get_height()
+        ax.annotate('{}'.format(height),
+            xy=(rect.get_x() + rect.get_width() / 2, height),
+            xytext=(0, 3),  # 3 points vertical offset
+            textcoords="offset points",
+            ha='center', va='bottom')
+
+
+def saveFig(filename):
+    ### Create fig dir if needed
+    if not os.path.exists(FIG_DIR):
+        os.makedirs(FIG_DIR)
+        print("Created " + FIG_DIR)
+
+    filepath = "{}/{}".format(FIG_DIR, filename)
+    plt.savefig(filepath, format="pdf", bbox_inches='tight', pad_inches=0.01)
+    plt.close()
+    print("Created " + filepath)
+
