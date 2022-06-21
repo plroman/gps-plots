@@ -315,7 +315,7 @@ def plotBlockchainOneAxis(ax, fileSuffix, delayFactor, xlim, markPeriod=25):
             label=key[2],
             errorevery=markPeriod,
             markevery=markPeriod,
-            rasterized=True,
+            rasterized=False, # 2022-06: with high enough markPeriod, no need to rasterize
             markerfacecolor="none",
             **LINE_FORMAT[key[3]])
 
