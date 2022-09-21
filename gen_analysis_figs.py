@@ -225,41 +225,41 @@ if __name__ == "__main__":
 
     plot_data = data_from_file("comparts_by_round_d10-3.json")
     plot_compartment_vs_round(plot_data,["P00","P11","P22"],"%Primary nodes")
-    utils.saveFig("analysis_primaries_10-3.pdf")
+    utils.saveFig("analysis_primaries_10-3")
 
     plot_data = data_from_file("comparts_by_round_d10-3.json")
     plot_compartment_vs_round(plot_data,["S00","S11"],"%Secondary nodes")
-    utils.saveFig("analysis_secondaries_10-3.pdf")
+    utils.saveFig("analysis_secondaries_10-3")
 
     plot_data = data_from_file("comparts_by_round_d10-3.json")
     plot_compartment_vs_round(plot_data,["P00","P11","P22","S00","S11"])
-    utils.saveFig("analysis_all_10-3.pdf")
+    utils.saveFig("analysis_all_10-3")
 
     plot_data = data_from_file("dissemination_by_round_by_density.json")
     plot_one_dissemination_vs_round_density(plot_data,"P")
-    utils.saveFig("analysis_dissem_by_density_P.pdf")
+    utils.saveFig("analysis_dissem_by_density_P")
 
     plot_data = data_from_file("dissemination_by_round_by_density.json")
     plot_one_dissemination_vs_round_density(plot_data,"S")
-    utils.saveFig("analysis_dissem_by_density_S.pdf")
+    utils.saveFig("analysis_dissem_by_density_S")
 
     plot_data = data_from_file("dissemination_by_round_by_density.json")
     plot_both_dissemination_vs_round_density(plot_data)
-    utils.saveFig("analysis_dissem_by_density_both.pdf")
+    utils.saveFig("analysis_dissem_by_density_both")
 
     plot_data = data_from_file("lat_std_lat_vs_density_data.json")
     plot_vs_density_for_P_and_S(plot_data,"latency",ymin=0,left_margin=0.15)
-    utils.saveFig("latency_vs_density_P_and_S.pdf")
+    utils.saveFig("latency_vs_density_P_and_S")
 
     plot_data = data_from_file("lat_std_lat_vs_density_data.json")
     plot_vs_density_for_P_and_S(plot_data,"std_latency","Std dev latency",ymin=0.4)
-    utils.saveFig("std_dev_latency_vs_density_P_and_S.pdf")
+    utils.saveFig("std_dev_latency_vs_density_P_and_S")
 
     plot_data = data_from_file("lat_std_lat_vs_density_data.json")
     plot_std_latency_vs_latency_for_P_and_S(plot_data)
-    utils.saveFig("std_dev_latency_vs_latency_P_and_S.pdf")
+    utils.saveFig("std_dev_latency_vs_latency_P_and_S")
 
     plot_theo_data = data_from_file ("inconsistency_vs_round_10minus1.json")
     plot_expe_data = pandas.read_csv(utils.DIR_DATA_ROUNDS +  "/dup_0.1d.consistencies.csv")
     plot_inconsistency_vs_round(plot_theo_data,plot_expe_data)
-    utils.saveFig("inconsistency_vs_round_10minus1.pdf")
+    utils.saveFig("inconsistency_vs_round_10minus1")

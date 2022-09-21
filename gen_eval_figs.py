@@ -159,7 +159,7 @@ def plotBothConsistency():
     #     (linesA['0.01'].get_label(), linesA['0.001'].get_label()),
     #     loc="upper center", ncol=1, bbox_to_anchor=(0.35, 1.044), **utils.FORMAT_LEGEND)
 
-    utils.saveFig("expe_consistency.pdf")
+    utils.saveFig("expe_consistency")
 
 
 def plotOneLatency(ax, subset):
@@ -212,7 +212,7 @@ def plotBothLatency():
     ax[1].legend(loc="upper center", ncol=1, bbox_to_anchor=(0.00, 0.82), **utils.FORMAT_LEGEND)
         # borderaxespad=1, columnspacing=0.5, handletextpad=0.5, labelspacing=0.1)
 
-    utils.saveFig("expe_dissemination.pdf")
+    utils.saveFig("expe_dissemination")
 
 
 def plotJitter():
@@ -245,7 +245,7 @@ def plotJitter():
     ax.yaxis.set_major_locator(ticker.MultipleLocator(0.1))
     ax.set_ylim([0, 0.73])
 
-    utils.saveFig("expe_jitter.pdf")
+    utils.saveFig("expe_jitter")
 
 
 def plotExperimentsSummary():
@@ -281,7 +281,7 @@ def plotExperimentsSummary():
 
     ax.legend(loc="center right", ncol=1, **utils.FORMAT_LEGEND)
 
-    utils.saveFig("expe_summary.pdf")
+    utils.saveFig("expe_summary")
 
 
 ##########
@@ -359,7 +359,7 @@ def plotBlockchainConsistency():
         borderaxespad=1, #columnspacing=1, #labelspacing=0.1,
         **utils.FORMAT_LEGEND)
 
-    utils.saveFig("expe_blockchain_consistency.pdf")
+    utils.saveFig("expe_blockchain_consistency")
 
 
 def plotBlockchainLatency():
@@ -392,7 +392,7 @@ def plotBlockchainLatency():
         borderaxespad=1, #columnspacing=1, #labelspacing=0.1,
         **utils.FORMAT_LEGEND)
 
-    utils.saveFig("expe_blockchain_dissemination.pdf")
+    utils.saveFig("expe_blockchain_dissemination")
 
 
 #####

@@ -86,8 +86,10 @@ def saveFig(filename):
         os.makedirs(DIR_FIG)
         print("Created " + DIR_FIG)
 
-    filepath = "{}/{}".format(DIR_FIG, filename)
-    plt.savefig(filepath, format="pdf", bbox_inches='tight', pad_inches=0.01)
+    filePathEps = "{}/{}.eps".format(DIR_FIG, filename)
+    filePathPdf = "{}/{}.pdf".format(DIR_FIG, filename)
+    plt.savefig(filePathEps, format="eps", bbox_inches='tight', pad_inches=0.01) # camera ready
+    plt.savefig(filePathPdf, format="pdf", bbox_inches='tight', pad_inches=0.01)
     plt.close()
-    print("Created " + filepath)
-
+    print("Created " + filePathEps)
+    print("Created " + filePathPdf)
